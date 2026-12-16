@@ -1,0 +1,1612 @@
+{
+  "data_file": "../data/MLNN_assignment_data_2026A.xlsx",
+  "seed": 617,
+  "rows_kept": 776,
+  "groups": 768,
+  "cut_relation": "overlapping",
+  "cuts": {
+    "72/28": {
+      "train_rows": 557,
+      "test_rows": 219,
+      "curve_rows": 83,
+      "search_rows": 474,
+      "folds": 5
+    },
+    "64/36": {
+      "train_rows": 496,
+      "test_rows": 280,
+      "curve_rows": 75,
+      "search_rows": 421,
+      "folds": 5
+    }
+  },
+  "shared_between_cuts": {
+    "test groups in both cuts": 216,
+    "72/28 test groups inside 64/36 training": 0,
+    "64/36 test groups inside 72/28 training": 61,
+    "curve-holdout groups in both cuts": 9
+  },
+  "preprocessing": [
+    "mask clinical zeros and ages outside 18-100",
+    "add blank flags (before fill)",
+    "KNNImputer(n_neighbors=7, weights='distance') on measurements",
+    "StandardScaler (last)"
+  ],
+  "test_scores": [
+    {
+      "Cut": "72/28",
+      "Cut relation": "overlapping",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Test rows": 219,
+      "Fold ROC AUC (search pool)": 0.7846,
+      "Specificity": 0.8951,
+      "ROC AUC": 0.8283,
+      "F1": 0.6107,
+      "Accuracy": 0.7671,
+      "Precision": 0.7273,
+      "Recall": 0.5263,
+      "Balanced accuracy": 0.7107,
+      "MCC": 0.4626,
+      "PR AUC": 0.7365,
+      "Log loss": 0.4769,
+      "True negatives": 128,
+      "False positives": 15,
+      "False negatives": 36,
+      "True positives": 40
+    },
+    {
+      "Cut": "72/28",
+      "Cut relation": "overlapping",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Test rows": 219,
+      "Fold ROC AUC (search pool)": 0.8134,
+      "Specificity": 0.8671,
+      "ROC AUC": 0.8236,
+      "F1": 0.5714,
+      "Accuracy": 0.7397,
+      "Precision": 0.6667,
+      "Recall": 0.5,
+      "Balanced accuracy": 0.6836,
+      "MCC": 0.3983,
+      "PR AUC": 0.7145,
+      "Log loss": 0.4825,
+      "True negatives": 124,
+      "False positives": 19,
+      "False negatives": 38,
+      "True positives": 38
+    },
+    {
+      "Cut": "72/28",
+      "Cut relation": "overlapping",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Test rows": 219,
+      "Fold ROC AUC (search pool)": 0.7462,
+      "Specificity": 0.7972,
+      "ROC AUC": 0.7884,
+      "F1": 0.5714,
+      "Accuracy": 0.7123,
+      "Precision": 0.5915,
+      "Recall": 0.5526,
+      "Balanced accuracy": 0.6749,
+      "MCC": 0.3558,
+      "PR AUC": 0.6849,
+      "Log loss": 0.6745,
+      "True negatives": 114,
+      "False positives": 29,
+      "False negatives": 34,
+      "True positives": 42
+    },
+    {
+      "Cut": "72/28",
+      "Cut relation": "overlapping",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Test rows": 219,
+      "Fold ROC AUC (search pool)": 0.8091,
+      "Specificity": 0.9301,
+      "ROC AUC": 0.843,
+      "F1": 0.6349,
+      "Accuracy": 0.79,
+      "Precision": 0.8,
+      "Recall": 0.5263,
+      "Balanced accuracy": 0.7282,
+      "MCC": 0.5176,
+      "PR AUC": 0.7361,
+      "Log loss": 0.4754,
+      "True negatives": 133,
+      "False positives": 10,
+      "False negatives": 36,
+      "True positives": 40
+    },
+    {
+      "Cut": "64/36",
+      "Cut relation": "overlapping",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Test rows": 280,
+      "Fold ROC AUC (search pool)": 0.7928,
+      "Specificity": 0.8791,
+      "ROC AUC": 0.8503,
+      "F1": 0.6441,
+      "Accuracy": 0.775,
+      "Precision": 0.7215,
+      "Recall": 0.5816,
+      "Balanced accuracy": 0.7304,
+      "MCC": 0.4883,
+      "PR AUC": 0.7593,
+      "Log loss": 0.4578,
+      "True negatives": 160,
+      "False positives": 22,
+      "False negatives": 41,
+      "True positives": 57
+    },
+    {
+      "Cut": "64/36",
+      "Cut relation": "overlapping",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Test rows": 280,
+      "Fold ROC AUC (search pool)": 0.8168,
+      "Specificity": 0.9121,
+      "ROC AUC": 0.8582,
+      "F1": 0.6182,
+      "Accuracy": 0.775,
+      "Precision": 0.7612,
+      "Recall": 0.5204,
+      "Balanced accuracy": 0.7162,
+      "MCC": 0.4835,
+      "PR AUC": 0.7691,
+      "Log loss": 0.4535,
+      "True negatives": 166,
+      "False positives": 16,
+      "False negatives": 47,
+      "True positives": 51
+    },
+    {
+      "Cut": "64/36",
+      "Cut relation": "overlapping",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Test rows": 280,
+      "Fold ROC AUC (search pool)": 0.774,
+      "Specificity": 0.8352,
+      "ROC AUC": 0.8282,
+      "F1": 0.6597,
+      "Accuracy": 0.7679,
+      "Precision": 0.6774,
+      "Recall": 0.6429,
+      "Balanced accuracy": 0.739,
+      "MCC": 0.4841,
+      "PR AUC": 0.7163,
+      "Log loss": 0.6164,
+      "True negatives": 152,
+      "False positives": 30,
+      "False negatives": 35,
+      "True positives": 63
+    },
+    {
+      "Cut": "64/36",
+      "Cut relation": "overlapping",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Test rows": 280,
+      "Fold ROC AUC (search pool)": 0.8163,
+      "Specificity": 0.9231,
+      "ROC AUC": 0.868,
+      "F1": 0.6667,
+      "Accuracy": 0.8,
+      "Precision": 0.8,
+      "Recall": 0.5714,
+      "Balanced accuracy": 0.7473,
+      "MCC": 0.5447,
+      "PR AUC": 0.7668,
+      "Log loss": 0.4547,
+      "True negatives": 168,
+      "False positives": 14,
+      "False negatives": 42,
+      "True positives": 56
+    }
+  ],
+  "best_tuned_settings": [
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "max_depth": 3,
+      "max_features": 0.8,
+      "min_samples_leaf": 8.0,
+      "min_samples_split": 2.0,
+      "n_estimators": 180,
+      "colsample_bytree": null,
+      "learning_rate": null,
+      "min_child_weight": null,
+      "reg_lambda": null,
+      "subsample": null
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "max_depth": 2,
+      "max_features": null,
+      "min_samples_leaf": null,
+      "min_samples_split": null,
+      "n_estimators": 157,
+      "colsample_bytree": 0.7496,
+      "learning_rate": 0.0164,
+      "min_child_weight": 3.0,
+      "reg_lambda": 0.5869,
+      "subsample": 0.7489
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "max_depth": 3,
+      "max_features": 0.8,
+      "min_samples_leaf": 8.0,
+      "min_samples_split": 2.0,
+      "n_estimators": 180,
+      "colsample_bytree": null,
+      "learning_rate": null,
+      "min_child_weight": null,
+      "reg_lambda": null,
+      "subsample": null
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "max_depth": 2,
+      "max_features": null,
+      "min_samples_leaf": null,
+      "min_samples_split": null,
+      "n_estimators": 157,
+      "colsample_bytree": 0.7496,
+      "learning_rate": 0.0164,
+      "min_child_weight": 3.0,
+      "reg_lambda": 0.5869,
+      "subsample": 0.7489
+    }
+  ],
+  "feature_ranks": [
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.2229,
+      "Rank": 1
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "BMI",
+      "Importance": 0.1278,
+      "Rank": 2
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.1213,
+      "Rank": 3
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.1136,
+      "Rank": 4
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Age",
+      "Importance": 0.1093,
+      "Rank": 5
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.0908,
+      "Rank": 6
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0878,
+      "Rank": 7
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Pregnancies",
+      "Importance": 0.0714,
+      "Rank": 8
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0172,
+      "Rank": 9
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0128,
+      "Rank": 10
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0088,
+      "Rank": 11
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0067,
+      "Rank": 12
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_BMI",
+      "Importance": 0.0049,
+      "Rank": 13
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0035,
+      "Rank": 14
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Age",
+      "Importance": 0.001,
+      "Rank": 15
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.6057,
+      "Rank": 1
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "BMI",
+      "Importance": 0.1485,
+      "Rank": 2
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Age",
+      "Importance": 0.0881,
+      "Rank": 3
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.0447,
+      "Rank": 4
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.0376,
+      "Rank": 5
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Blood Pressure",
+      "Importance": 0.027,
+      "Rank": 6
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Pregnancies",
+      "Importance": 0.0265,
+      "Rank": 7
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.0189,
+      "Rank": 8
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0027,
+      "Rank": 9
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0002,
+      "Rank": 10
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 11
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0,
+      "Rank": 12
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "72/28",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.207,
+      "Rank": 1
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "BMI",
+      "Importance": 0.1059,
+      "Rank": 2
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0907,
+      "Rank": 3
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Age",
+      "Importance": 0.08,
+      "Rank": 4
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0751,
+      "Rank": 5
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.075,
+      "Rank": 6
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0722,
+      "Rank": 7
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0708,
+      "Rank": 8
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Pregnancies",
+      "Importance": 0.0662,
+      "Rank": 9
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.0542,
+      "Rank": 10
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0537,
+      "Rank": 11
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.0491,
+      "Rank": 12
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.2279,
+      "Rank": 1
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "BMI",
+      "Importance": 0.1229,
+      "Rank": 2
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.1184,
+      "Rank": 3
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Age",
+      "Importance": 0.1154,
+      "Rank": 4
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.0827,
+      "Rank": 5
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0677,
+      "Rank": 6
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0639,
+      "Rank": 7
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Pregnancies",
+      "Importance": 0.0589,
+      "Rank": 8
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.054,
+      "Rank": 9
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0539,
+      "Rank": 10
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0345,
+      "Rank": 11
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 12
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "72/28",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.211,
+      "Rank": 1
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.1318,
+      "Rank": 2
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "BMI",
+      "Importance": 0.1303,
+      "Rank": 3
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Age",
+      "Importance": 0.1228,
+      "Rank": 4
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.1097,
+      "Rank": 5
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.097,
+      "Rank": 6
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0784,
+      "Rank": 7
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "Pregnancies",
+      "Importance": 0.065,
+      "Rank": 8
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0132,
+      "Rank": 9
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0125,
+      "Rank": 10
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0086,
+      "Rank": 11
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0086,
+      "Rank": 12
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_BMI",
+      "Importance": 0.0053,
+      "Rank": 13
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0039,
+      "Rank": 14
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Default",
+      "Feature": "missing_Age",
+      "Importance": 0.0021,
+      "Rank": 15
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.5936,
+      "Rank": 1
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "BMI",
+      "Importance": 0.12,
+      "Rank": 2
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Age",
+      "Importance": 0.1016,
+      "Rank": 3
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.0616,
+      "Rank": 4
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.0604,
+      "Rank": 5
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.0402,
+      "Rank": 6
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Pregnancies",
+      "Importance": 0.0137,
+      "Rank": 7
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0048,
+      "Rank": 8
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0029,
+      "Rank": 9
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0012,
+      "Rank": 10
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 11
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0,
+      "Rank": 12
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "64/36",
+      "Model": "Random forest",
+      "Version": "Tuned",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.173,
+      "Rank": 1
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.1714,
+      "Rank": 2
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.1216,
+      "Rank": 3
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "BMI",
+      "Importance": 0.0792,
+      "Rank": 4
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.077,
+      "Rank": 5
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.0678,
+      "Rank": 6
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0627,
+      "Rank": 7
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.059,
+      "Rank": 8
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Age",
+      "Importance": 0.0568,
+      "Rank": 9
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.0495,
+      "Rank": 10
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "Pregnancies",
+      "Importance": 0.049,
+      "Rank": 11
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0329,
+      "Rank": 12
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Default",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "glucose_level (mg/dL)",
+      "Importance": 0.2605,
+      "Rank": 1
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Insulin (mu U/ml)",
+      "Importance": 0.1457,
+      "Rank": 2
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "BMI",
+      "Importance": 0.1222,
+      "Rank": 3
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Age",
+      "Importance": 0.1153,
+      "Rank": 4
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Pregnancies",
+      "Importance": 0.0932,
+      "Rank": 5
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Diabetes_Pedigree_Func",
+      "Importance": 0.0803,
+      "Rank": 6
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "SKIN_THICKNESS",
+      "Importance": 0.071,
+      "Rank": 7
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "Blood Pressure",
+      "Importance": 0.0531,
+      "Rank": 8
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Blood Pressure",
+      "Importance": 0.0316,
+      "Rank": 9
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Insulin (mu U/ml)",
+      "Importance": 0.0264,
+      "Rank": 10
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_SKIN_THICKNESS",
+      "Importance": 0.0008,
+      "Rank": 11
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Pregnancies",
+      "Importance": 0.0,
+      "Rank": 12
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_glucose_level (mg/dL)",
+      "Importance": 0.0,
+      "Rank": 13
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_BMI",
+      "Importance": 0.0,
+      "Rank": 14
+    },
+    {
+      "Cut": "64/36",
+      "Model": "XGBoost",
+      "Version": "Tuned",
+      "Feature": "missing_Age",
+      "Importance": 0.0,
+      "Rank": 15
+    }
+  ],
+  "selection_rule": "highest balanced accuracy on the curve slice, ROC AUC breaks ties",
+  "chosen_models": {
+    "72/28": {
+      "model": "XGBoost",
+      "version": "Tuned",
+      "curve_balanced_accuracy": 0.7388,
+      "curve_roc_auc": 0.8863,
+      "curve_rows": 83,
+      "all_curve_scores": [
+        {
+          "Model": "XGBoost",
+          "Version": "Tuned",
+          "Curve balanced accuracy": 0.7388,
+          "Curve ROC AUC": 0.8863
+        },
+        {
+          "Model": "Random forest",
+          "Version": "Tuned",
+          "Curve balanced accuracy": 0.7296,
+          "Curve ROC AUC": 0.8876
+        },
+        {
+          "Model": "Random forest",
+          "Version": "Default",
+          "Curve balanced accuracy": 0.7283,
+          "Curve ROC AUC": 0.8461
+        },
+        {
+          "Model": "XGBoost",
+          "Version": "Default",
+          "Curve balanced accuracy": 0.6673,
+          "Curve ROC AUC": 0.8365
+        }
+      ]
+    },
+    "64/36": {
+      "model": "XGBoost",
+      "version": "Tuned",
+      "curve_balanced_accuracy": 0.6864,
+      "curve_roc_auc": 0.8061,
+      "curve_rows": 75,
+      "all_curve_scores": [
+        {
+          "Model": "XGBoost",
+          "Version": "Tuned",
+          "Curve balanced accuracy": 0.6864,
+          "Curve ROC AUC": 0.8061
+        },
+        {
+          "Model": "Random forest",
+          "Version": "Default",
+          "Curve balanced accuracy": 0.6864,
+          "Curve ROC AUC": 0.7995
+        },
+        {
+          "Model": "Random forest",
+          "Version": "Tuned",
+          "Curve balanced accuracy": 0.6774,
+          "Curve ROC AUC": 0.7991
+        },
+        {
+          "Model": "XGBoost",
+          "Version": "Default",
+          "Curve balanced accuracy": 0.5777,
+          "Curve ROC AUC": 0.7292
+        }
+      ]
+    }
+  },
+  "mistake_counts_by_age": [
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "18\u201329",
+      "Count": 12
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "30\u201339",
+      "Count": 7
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "40\u201349",
+      "Count": 11
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "50\u2013100",
+      "Count": 6
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "Missing / Out-of-range",
+      "Count": 0
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "18\u201329",
+      "Count": 5
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "30\u201339",
+      "Count": 1
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "40\u201349",
+      "Count": 1
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "50\u2013100",
+      "Count": 3
+    },
+    {
+      "Cut": "72/28",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "Missing / Out-of-range",
+      "Count": 0
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "18\u201329",
+      "Count": 12
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "30\u201339",
+      "Count": 11
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "40\u201349",
+      "Count": 12
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "50\u2013100",
+      "Count": 7
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Missed diabetic (FN)",
+      "Age group": "Missing / Out-of-range",
+      "Count": 0
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "18\u201329",
+      "Count": 8
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "30\u201339",
+      "Count": 3
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "40\u201349",
+      "Count": 1
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "50\u2013100",
+      "Count": 2
+    },
+    {
+      "Cut": "64/36",
+      "Chosen model": "XGBoost (Tuned)",
+      "Error": "Wrongly flagged (FP)",
+      "Age group": "Missing / Out-of-range",
+      "Count": 0
+    }
+  ],
+  "masked_summaries": [
+    {
+      "Cut": "72/28",
+      "Group": "Missed diabetic (FN)",
+      "Rows": 36,
+      "median Pregnancies": 5.0,
+      "median Glucose": 119.0,
+      "median Blood pressure": 72.0,
+      "median Skin thickness": 30.0,
+      "median Insulin": 166.0,
+      "median BMI": 32.9,
+      "median Pedigree": 0.437,
+      "median Age": 38.5,
+      "present Pregnancies": 34,
+      "present Glucose": 31,
+      "present Blood pressure": 34,
+      "present Skin thickness": 23,
+      "present Insulin": 16,
+      "present BMI": 35,
+      "present Pedigree": 36,
+      "present Age": 36
+    },
+    {
+      "Cut": "72/28",
+      "Group": "Wrongly flagged (FP)",
+      "Rows": 10,
+      "median Pregnancies": 2.0,
+      "median Glucose": 155.0,
+      "median Blood pressure": 81.0,
+      "median Skin thickness": 39.5,
+      "median Insulin": 272.0,
+      "median BMI": 32.8,
+      "median Pedigree": 0.4525,
+      "median Age": 33.0,
+      "present Pregnancies": 10,
+      "present Glucose": 10,
+      "present Blood pressure": 10,
+      "present Skin thickness": 4,
+      "present Insulin": 3,
+      "present BMI": 9,
+      "present Pedigree": 10,
+      "present Age": 10
+    },
+    {
+      "Cut": "72/28",
+      "Group": "All outer-test rows (reference)",
+      "Rows": 219,
+      "median Pregnancies": 3.0,
+      "median Glucose": 119.0,
+      "median Blood pressure": 72.0,
+      "median Skin thickness": 28.0,
+      "median Insulin": 133.5,
+      "median BMI": 32.4,
+      "median Pedigree": 0.355,
+      "median Age": 29.0,
+      "present Pregnancies": 210,
+      "present Glucose": 208,
+      "present Blood pressure": 207,
+      "present Skin thickness": 151,
+      "present Insulin": 102,
+      "present BMI": 210,
+      "present Pedigree": 219,
+      "present Age": 219
+    },
+    {
+      "Cut": "64/36",
+      "Group": "Missed diabetic (FN)",
+      "Rows": 42,
+      "median Pregnancies": 5.0,
+      "median Glucose": 117.5,
+      "median Blood pressure": 72.0,
+      "median Skin thickness": 32.0,
+      "median Insulin": 165.0,
+      "median BMI": 32.9,
+      "median Pedigree": 0.4205,
+      "median Age": 38.0,
+      "present Pregnancies": 40,
+      "present Glucose": 38,
+      "present Blood pressure": 39,
+      "present Skin thickness": 26,
+      "present Insulin": 15,
+      "present BMI": 41,
+      "present Pedigree": 42,
+      "present Age": 42
+    },
+    {
+      "Cut": "64/36",
+      "Group": "Wrongly flagged (FP)",
+      "Rows": 14,
+      "median Pregnancies": 2.5,
+      "median Glucose": 153.0,
+      "median Blood pressure": 78.5,
+      "median Skin thickness": 34.0,
+      "median Insulin": 272.0,
+      "median BMI": 32.6,
+      "median Pedigree": 0.358,
+      "median Age": 28.5,
+      "present Pregnancies": 14,
+      "present Glucose": 14,
+      "present Blood pressure": 14,
+      "present Skin thickness": 8,
+      "present Insulin": 5,
+      "present BMI": 14,
+      "present Pedigree": 14,
+      "present Age": 14
+    },
+    {
+      "Cut": "64/36",
+      "Group": "All outer-test rows (reference)",
+      "Rows": 280,
+      "median Pregnancies": 3.0,
+      "median Glucose": 117.5,
+      "median Blood pressure": 72.0,
+      "median Skin thickness": 29.0,
+      "median Insulin": 126.0,
+      "median BMI": 32.4,
+      "median Pedigree": 0.368,
+      "median Age": 29.0,
+      "present Pregnancies": 271,
+      "present Glucose": 268,
+      "present Blood pressure": 262,
+      "present Skin thickness": 192,
+      "present Insulin": 129,
+      "present BMI": 270,
+      "present Pedigree": 280,
+      "present Age": 280
+    }
+  ],
+  "text_audit_before_masking": {
+    "rows": 776,
+    "repaired_measurement_texts": 396,
+    "repaired_measurement_texts_by_column": {
+      "Pregnancies": 43,
+      "glucose_level (mg/dL)": 66,
+      "Blood Pressure": 67,
+      "SKIN_THICKNESS": 0,
+      "Insulin (mu U/ml)": 16,
+      "BMI": 85,
+      "Diabetes_Pedigree_Func": 119,
+      "Age": 0
+    },
+    "repaired_label_texts": 326,
+    "repaired_label_texts_detail": {
+      "words (Yes/No, Pos/Neg, true/false, ...)": 220,
+      "0/1 saved as text": 106
+    },
+    "repaired_texts_total": 722,
+    "real_missing_markers": 157,
+    "real_missing_markers_by_kind": {
+      "marker: text 'n/a'": 65,
+      "marker: text '?'": 40,
+      "marker: text 'missing'": 29,
+      "marker: -999 code": 9,
+      "marker: text 'none'": 8,
+      "marker: text 'null'": 6
+    },
+    "real_missing_markers_by_column": {
+      "Pregnancies": 25,
+      "glucose_level (mg/dL)": 34,
+      "Blood Pressure": 30,
+      "SKIN_THICKNESS": 0,
+      "Insulin (mu U/ml)": 47,
+      "BMI": 21,
+      "Diabetes_Pedigree_Func": 0,
+      "Age": 0
+    },
+    "note": "counted on the raw sheet before clinical zeros and out-of-range ages are masked"
+  }
+}
